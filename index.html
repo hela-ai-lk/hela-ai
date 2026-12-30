@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082b20">
+<title>හෙළ AI — ශ්‍රී ලංකා ඉතිහාසය</title>
+<style>
+:root{--bg:#061b14;--panel:#0a2b20;--green:#176b43;--green2:#238653;--mint:#b9d8c6;--gold:#c6a45b;--white:#f4f8f5;--muted:#9eb9a9;--glass:rgba(21,75,51,.27);--line:rgba(188,222,201,.17)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 12%,rgba(31,113,71,.34),transparent 40%),radial-gradient(ellipse at 85% 80%,rgba(17,81,53,.2),transparent 35%),linear-gradient(145deg,#061910,#09291e 55%,#04150f);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(rgba(220,245,230,.6) .55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}
+button,input,textarea{font:inherit}button{cursor:pointer}.topbar{height:76px;max-width:1180px;margin:auto;padding:0 26px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--white);font-weight:750;letter-spacing:.02em}.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#238653,#0d4c31);border:1px solid rgba(198,164,91,.65);display:grid;place-items:center;box-shadow:0 8px 25px #0004}.brand-mark svg{width:25px;height:25px}.brand small{display:block;font-size:9px;letter-spacing:.19em;color:var(--muted);font-weight:550;margin-top:1px}.nav{display:flex;align-items:center;gap:25px}.nav a{color:#c4d7cb;text-decoration:none;font-size:13px}.nav a:hover{color:#fff}.lang{border:1px solid var(--line);background:rgba(255,255,255,.045);color:#e7f1ea;padding:8px 12px;border-radius:20px;font-size:12px;backdrop-filter:blur(14px)}
+.hero{min-height:calc(100vh - 76px);display:flex;align-items:center;justify-content:center;text-align:center;padding:35px 20px 90px;position:relative}.hero-inner{width:min(100%,760px);display:flex;align-items:center;flex-direction:column}.logo-large{width:132px;height:132px;border-radius:38px;background:linear-gradient(145deg,rgba(35,134,83,.96),rgba(7,58,37,.98));border:1px solid rgba(211,181,111,.78);display:grid;place-items:center;box-shadow:0 25px 70px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2);animation:drop .95s cubic-bezier(.18,.8,.25,1) both;position:relative}.logo-large:after{content:"";position:absolute;inset:-9px;border:1px solid rgba(198,164,91,.12);border-radius:45px}.logo-large svg{width:83px;height:83px;filter:drop-shadow(0 3px 7px #06190f66)}.hero h1{font-size:clamp(39px,7vw,65px);letter-spacing:-.045em;margin:26px 0 8px;font-weight:760}.hero h1 span{color:#d0b16c}.tagline{color:#abc5b4;font-size:14px;letter-spacing:.13em;text-transform:uppercase;margin:0 0 34px}.start-btn{border:1px solid rgba(211,181,111,.6);background:linear-gradient(110deg,#1d784b,#155d3b);color:#fff;border-radius:18px;padding:17px 27px;min-width:270px;font-size:15px;font-weight:650;box-shadow:0 12px 35px rgba(8,67,41,.42),inset 0 1px 0 #ffffff24;transition:.25s;animation:rise 1s .35s both}.start-btn:hover{transform:translateY(-3px);box-shadow:0 18px 42px #0005,0 0 24px #2b9c6140}.start-btn .arrow{margin-left:12px;color:#e5d09a}.hint{font-size:12px;color:#91ad9c;margin-top:18px}.hero-foot{position:absolute;bottom:26px;color:#72917f;font-size:10px;letter-spacing:.2em}
+@keyframes drop{from{opacity:0;transform:translateY(-65px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #2a9b6040}50%{box-shadow:0 0 0 9px #2a9b6000}}
+.chat-view{display:none;min-height:calc(100vh - 76px);padding:18px 20px 28px}.chat-wrap{max-width:940px;margin:0 auto;min-height:calc(100vh - 125px);display:flex;flex-direction:column}.chat-head{text-align:center;padding:20px 0 25px}.chat-head .mini-logo{margin:auto;width:53px;height:53px;border-radius:17px;background:linear-gradient(145deg,#238653,#0b4c31);border:1px solid #b99a56;display:grid;place-items:center}.mini-logo svg{width:34px;height:34px}.chat-head h2{font-size:25px;margin:12px 0 5px}.chat-head p{color:var(--muted);font-size:12px;margin:0}.messages{flex:1;display:flex;flex-direction:column;gap:15px;padding:18px 4px 28px}.message{max-width:min(78%,650px);padding:15px 17px;border:1px solid var(--line);background:rgba(18,62,43,.45);backdrop-filter:blur(18px);border-radius:18px 18px 18px 5px;color:#e6f0e9;font-size:14px;line-height:1.7;box-shadow:0 8px 30px #0002}.message.user{align-self:flex-end;background:linear-gradient(135deg,rgba(30,116,72,.7),rgba(14,77,48,.65));border-radius:18px 18px 5px 18px}.message .who{font-size:10px;color:#a7c9b4;letter-spacing:.1em;margin-bottom:5px}.composer{position:sticky;bottom:18px;border:1px solid rgba(180,220,194,.25);background:rgba(14,54,37,.52);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:23px;padding:10px;display:flex;align-items:flex-end;gap:10px;box-shadow:0 18px 55px #0005,inset 0 1px 0 #ffffff10}.composer textarea{resize:none;min-height:45px;max-height:130px;flex:1;border:0;outline:0;background:transparent;color:#f5faf6;padding:12px 13px;font-size:14px}.composer textarea::placeholder{color:#91ad9c}.send{width:46px;height:46px;flex:0 0 46px;border:1px solid rgba(214,185,115,.45);border-radius:16px;background:linear-gradient(145deg,#258a55,#12613b);color:white;font-size:20px;box-shadow:0 5px 18px #0003}.send:hover{filter:brightness(1.12)}.disclaimer{text-align:center;color:#789684;font-size:10px;margin:12px 0 0}.back{background:transparent;color:#b6cfbf;border:1px solid var(--line);padding:8px 12px;border-radius:14px;font-size:12px}
+@media(max-width:640px){.topbar{height:66px;padding:0 17px}.nav{gap:12px}.nav a{display:none}.hero{min-height:calc(100svh - 66px);padding-bottom:70px}.logo-large{width:116px;height:116px;border-radius:33px}.hero h1{margin-top:23px}.tagline{font-size:10px;letter-spacing:.1em}.start-btn{width:min(100%,320px)}.chat-view{padding:10px 13px 20px}.message{max-width:90%}.composer{bottom:10px}.chat-head{padding-top:13px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="HELA AI home" onclick="showHome();return false">
+    <span class="brand-mark" style="overflow:hidden"><img src="hela-ai-logo.webp" alt="" style="width:100%;height:100%;object-fit:cover"></span>
+    <span>HELA AI<small>SRI LANKAN HISTORY</small></span>
+  </a>
+  <nav class="nav"><a href="#" data-si="මුල් පිටුව" data-en="Home" onclick="showHome();return false">මුල් පිටුව</a><a href="#about" data-si="අප ගැන" data-en="About">අප ගැන</a><button class="lang" id="langBtn" onclick="toggleLang()">EN</button></nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="logo-large" aria-label="HELA AI logo"><img src="hela-ai-logo.webp" alt="HELA AI golden lion logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></div>
+    <h1>හෙළ <span>AI</span></h1>
+    <p class="tagline" data-si="ශ්‍රී ලංකා ඉතිහාසය අලුතින් සොයා යමු" data-en="Discover the history of Sri Lanka">ශ්‍රී ලංකා ඉතිහාසය අලුතින් සොයා යමු</p>
+    <button class="start-btn" onclick="showChat()"><span data-si="හෙළ AI සමඟ කතාබහ අරඹන්න" data-en="Start Your Chat with HELA AI">හෙළ AI සමඟ කතාබහ අරඹන්න</span><span class="arrow">↗</span></button>
+    <div class="hint" data-si="අපේ ඉතිහාසය ගැන ඔබට දැනගන්න අවශ්‍ය ඕනෑම දෙයක් අසන්න" data-en="Ask anything you want to learn about our history">අපේ ඉතිහාසය ගැන ඔබට දැනගන්න අවශ්‍ය ඕනෑම දෙයක් අසන්න</div>
+  </div>
+  <div class="hero-foot">OUR HERITAGE · OUR STORY · OUR FUTURE</div>
+</section>
+<section class="chat-view" id="chat">
+ <div class="chat-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="back" onclick="showHome()" data-si="← මුල් පිටුව" data-en="← Home">← මුල් පිටුව</button><span style="font-size:11px;color:#9db8a7">HELA AI · CHAT</span></div>
+  <div class="chat-head"><div class="mini-logo" style="overflow:hidden"><img src="hela-ai-logo.webp" alt="" style="width:100%;height:100%;object-fit:cover"></div><h2>හෙළ AI</h2><p data-si="ශ්‍රී ලංකා ඉතිහාසය පිළිබඳ ඔබේ ප්‍රශ්න අසන්න" data-en="Ask your questions about Sri Lankan history">ශ්‍රී ලංකා ඉතිහාසය පිළිබඳ ඔබේ ප්‍රශ්න අසන්න</p></div>
+  <div class="messages" id="messages"><div class="message"><div class="who">හෙළ AI</div><span data-si="ආයුබෝවන්! හෙළ AI වෙත සාදරයෙන් පිළිගනිමු. ශ්‍රී ලංකා ඉතිහාසය ගැන ඔබට දැනගන්න අවශ්‍ය මොනවාද?" data-en="Ayubowan! Welcome to HELA AI. What would you like to discover about Sri Lankan history?">ආයුබෝවන්! හෙළ AI වෙත සාදරයෙන් පිළිගනිමු. ශ්‍රී ලංකා ඉතිහාසය ගැන ඔබට දැනගන්න අවශ්‍ය මොනවාද?</span></div></div>
+  <form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="ඔබේ ප්‍රශ්නය මෙහි ලියන්න..." data-si-placeholder="ඔබේ ප්‍රශ්නය මෙහි ලියන්න..." data-en-placeholder="Type your question here..." aria-label="Your question"></textarea><button class="send" aria-label="Send message" type="submit">➤</button></form>
+  <p class="disclaimer" data-si="මෙය දැනට UI Demo එකකි. සැබෑ AI පිළිතුරු සඳහා Backend සහ ඉතිහාස Database එක සම්බන්ධ කළ යුතුය." data-en="This is currently a UI demo. Connect a backend and history database to enable real AI answers.">මෙය දැනට UI Demo එකකි. සැබෑ AI පිළිතුරු සඳහා Backend සහ ඉතිහාස Database එක සම්බන්ධ කළ යුතුය.</p>
+ </div>
+</section>
+</main>
+<script>
+let language='si';
+function toggleLang(){language=language==='si'?'en':'si';document.documentElement.lang=language;document.getElementById('langBtn').textContent=language==='si'?'EN':'සිං';document.querySelectorAll('[data-si][data-en]').forEach(el=>el.textContent=el.dataset[language]);const p=document.getElementById('prompt');p.placeholder=p.dataset[language+'Placeholder'];}
+function showChat(){document.getElementById('home').style.display='none';document.getElementById('chat').style.display='block';document.getElementById('prompt').focus();window.scrollTo(0,0)}
+function showHome(){document.getElementById('chat').style.display='none';document.getElementById('home').style.display='flex';window.scrollTo(0,0)}
+const prompt=document.getElementById('prompt');prompt.addEventListener('input',()=>{prompt.style.height='auto';prompt.style.height=Math.min(prompt.scrollHeight,130)+'px'});prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('chatForm').requestSubmit()}});
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAu1GsyNRK1QecczstiDjKQ3Xlapb8RNgA",
+  authDomain: "hela-ai-10725.firebaseapp.com",
+  projectId: "hela-ai-10725",
+  storageBucket: "hela-ai-10725.firebasestorage.app",
+  messagingSenderId: "115715023907",
+  appId: "1:115715023907:web:8334b13e11417626eafd96",
+  measurementId: "G-3FWYNLPFZG"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const form = document.getElementById('chatForm');
+const promptBox = document.getElementById('prompt');
+const messages = document.getElementById('messages');
+
+function addMessage(text, user=false) {
+  const node=document.createElement('div'); node.className='message'+(user?' user':'');
+  if(!user){const who=document.createElement('div');who.className='who';who.textContent='හෙළ AI';node.appendChild(who);}
+  const body=document.createElement('span');body.textContent=text;node.appendChild(body);messages.appendChild(node);node.scrollIntoView({behavior:'smooth',block:'end'});
+}
+function words(value){return (value||'').toLocaleLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>1);}
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault(); const question=promptBox.value.trim(); if(!question)return;
+  addMessage(question,true); promptBox.value=''; promptBox.style.height='45px';
+  const waitText=language==='si'?'දත්ත පදනම පරීක්ෂා කරමින්...':'Searching the knowledge base...';
+  const wait=document.createElement('div');wait.className='message';wait.textContent=waitText;messages.appendChild(wait);
+  try {
+    const snap=await getDocs(collection(db,'knowledge'));
+    const qWords=words(question);
+    const ranked=snap.docs.map(d=>({id:d.id,...d.data()})).map(item=>{
+      const hay=words([item.title,item.era,item.content,item.source].join(' '));
+      const score=qWords.reduce((s,w)=>s+(hay.includes(w)?1:0),0);
+      return {...item,score};
+    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+    wait.remove();
+    if(!ranked.length){addMessage(language==='si'?'මේ ප්‍රශ්නයට ගැළපෙන තොරතුරු දැනට අපේ දත්ත පදනමේ නැහැ. Admin Panel එකෙන් අදාළ ඉතිහාස තොරතුරු එකතු කළ පසු නැවත උත්සාහ කරන්න.':'I could not find matching information in the current knowledge base. Add relevant history details through the Admin Panel and try again.');return;}
+    ranked.forEach(item=>{
+      const answer=(item.title?item.title+'\n':'')+(item.era?item.era+'\n':'')+(item.content||'');
+      addMessage(answer);
+    });
+    if(language==='si') addMessage('සටහන: මෙම අදියරේදී පිළිතුරු ගබඩා කළ දත්තවලින් සොයාගන්නා ගැළපීම් මත පදනම් වේ. සම්පූර්ණ AI පිළිතුරු සඳහා වෙනම ආරක්ෂිත AI Backend එකක් පසුව සම්බන්ධ කරමු.');
+    else addMessage('Note: At this stage, answers are retrieved from matching database entries. A secure AI backend will be connected in a later stage.');
+  } catch(err){
+    console.error(err);wait.remove();addMessage(language==='si'?'දත්ත ලබාගැනීමට නොහැකි වුණා. Firebase Firestore Rules සහ Database සැකසුම් පරීක්ෂා කරන්න.':'Could not load knowledge. Please check the Firebase Firestore rules and database setup.');
+  }
+});
+</script>
+</body>
+</html>
