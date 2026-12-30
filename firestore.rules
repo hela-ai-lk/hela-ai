@@ -1,11 +1,13 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /knowledge/{documentId} {
-      allow read: if true;
-      // Replace the placeholder with the UID shown after Admin Login.
-      allow create, update, delete: if request.auth != null
-        && request.auth.uid == "PASTE_ADMIN_UID_HERE";
+    // Knowledge is read by the trusted Cloud Function using Admin SDK.
+    // Do not expose unpublished knowledge or allow browser-side writes.
+    match /knowledge_units/{document=**} {
+      allow read, write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
